@@ -1,0 +1,74 @@
+<div class="page-shell">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Recipe Image Studio home">
+      <span class="brand-mark">✳</span>
+      <span>recipe<span class="brand-accent">studio</span><small>AI FOOD VISUALS</small></span>
+    </a>
+    <div class="topbar-right"><span class="status-dot"></span> Made for food lovers <span class="topbar-sparkle">✦</span></div>
+  </header>
+
+  <main class="main-content">
+    <section class="intro">
+      <div class="eyebrow"><span>✦</span> YOUR KITCHEN, VISUALIZED</div>
+      <h1>Turn your recipe into <em>a picture worth tasting.</em></h1>
+      <p>Tell us what you’re cooking. We’ll bring your dish to life with a beautiful AI-generated food image.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="form-card" aria-labelledby="create-heading">
+        <div class="section-heading">
+          <span class="number">01</span>
+          <div><h2 id="create-heading">Create your dish</h2><p>A few ingredients are all we need.</p></div>
+        </div>
+
+        <form (ngSubmit)="generate()">
+          <label for="recipe-name">Recipe name <span>*</span></label>
+          <input id="recipe-name" name="recipeName" type="text" [(ngModel)]="recipeName" maxlength="120" placeholder="e.g. Creamy tomato pasta" required />
+
+          <label for="ingredients">Ingredients <span>*</span></label>
+          <textarea id="ingredients" name="ingredients" [(ngModel)]="ingredients" maxlength="1500" rows="5" placeholder="e.g. Tomatoes, fresh basil, garlic, cream, parmesan..." required></textarea>
+          <div class="input-help">Separate ingredients with commas for the best result.</div>
+
+          @if (error()) { <div class="error-message" role="alert">{{ error() }}</div> }
+
+          <button class="generate-button" type="submit" [disabled]="generating()">
+            @if (generating()) { <span class="spinner" aria-hidden="true"></span> Creating your image... }
+            @else { <span>✦</span> Generate recipe image <span class="button-arrow">↗</span> }
+          </button>
+        </form>
+
+        <div class="suggestions">
+          <div class="suggestions-title">NEED A LITTLE INSPIRATION?</div>
+          <div class="suggestion-list">
+            @for (suggestion of suggestions; track suggestion.name) {
+              <button type="button" (click)="useSuggestion(suggestion)" [disabled]="generating()">{{ suggestion.name }} <span>↗</span></button>
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="result-card" aria-labelledby="result-heading">
+        <div class="section-heading result-heading">
+          <span class="number">02</span>
+          <div><h2 id="result-heading">Your masterpiece</h2><p>{{ image() ? 'Fresh from your imagination.' : 'The magic happens here.' }}</p></div>
+          @if (image()) { <button class="download-button" type="button" (click)="download()" aria-label="Download generated image">↓ <span>Download</span></button> }
+        </div>
+
+        <div class="image-frame" [class.has-image]="image()" [class.is-loading]="generating()">
+          @if (image()) {
+            <img [src]="image()" [alt]="'AI-generated image of ' + generatedName()" />
+          } @else if (generating()) {
+            <div class="loading-state"><div class="loading-orbit">✦</div><h3>Cooking up your image</h3><p>Gemini is generating your image. This can take a moment.</p></div>
+          } @else {
+            <div class="empty-state">
+              <div class="plate-art" aria-hidden="true"><div class="plate-inner"><span class="leaf leaf-one">✿</span><span class="leaf leaf-two">✿</span><span class="tomato tomato-one"></span><span class="tomato tomato-two"></span><span class="greens">❧</span></div></div>
+              <div class="empty-copy"><span class="tiny-star">✦</span><h3>Your dish awaits</h3><p>Fill in your recipe details and watch your idea become a delicious visual.</p></div>
+            </div>
+          }
+        </div>
+        <div class="result-footnote"><span class="footnote-icon">✧</span> Generated with Gemini <span class="footnote-divider">·</span> One image, endless appetite</div>
+      </section>
+    </div>
+  </main>
+  <footer>Made with a pinch of imagination <span>✳</span> Recipe Studio</footer>
+</div>
